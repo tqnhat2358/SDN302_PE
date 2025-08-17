@@ -1,0 +1,21 @@
+[{
+  "_id": {
+    "$oid": "6706c540be090ec1c08abf87"
+  },
+  "name": "Human Resources",
+  "description": "Handles employee relations and workplace policies."
+},
+{
+  "_id": {
+    "$oid": "6706c540be090ec1c08abf88"
+  },
+  "name": "IT Department",
+  "description": "Responsible for technology and infrastructure."
+},
+{
+  "_id": {
+    "$oid": "6706c540be090ec1c08abf89"
+  },
+  "name": "Customer Service",
+  "description": "Handles customer inquiries and resolves issues."
+}]

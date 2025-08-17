@@ -1,0 +1,90 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-lg">
+      <div class="card-header bg-primary text-white">
+        <h3 class="card-title mb-0">Login</h3>
+      </div>
+      <div class="card-body p-4">
+        <!-- Login Form -->
+        <form id="loginForm">
+          <!-- username Field -->
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="fas fa-username"></i>
+              </span>
+              <input
+                type="text"
+                class="form-control"
+                id="username"
+                name="username"
+                placeholder="Enter username"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- password Field -->
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="fas fa-lock"></i>
+              </span>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                placeholder="Enter password"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-lg btn-primary">Login</button>
+          </div>
+        </form>
+        <!-- End of Login Form -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Login Form
+  const loginForm = document.getElementById("loginForm");
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(loginForm);
+    const username = formData.get("username");
+    const password = formData.get("password");
+
+    try {
+      const response = await fetch("/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ username, password }),
+      });
+
+      const data = await response.json();
+      if (data.token) {
+        localStorage.setItem("token", data.token);
+
+        document.cookie = `token=${data.token}; path=/; Secure; SameSite=Strict`;
+        
+        window.location.href = "/sections";
+      } else {
+        alert("Invalid username or password");
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  });
+</script>

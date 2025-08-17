@@ -1,0 +1,40 @@
+
+<h1>Add new Device </h1>
+<form action="/devices/add" method="POST" class="device-form border bg-white p-4 rounded shadow-sm">
+
+  <div class="mb-3">
+    <label for="deviceName" class="form-label">Device Name</label>
+    <input type="text" id="deviceName" name="deviceName" class="form-control" pattern="^[A-Z][a-zA-Z0-9\/ ]*(\s[A-Z][a-zA-Z0-9\/ ]*)*$" title="Must start with capital letter, can contain letters, digits, spaces, and forward slashes. Each word must begin with a capital letter."  required>
+  </div>
+
+  <div class="mb-3">
+    <label for="deviceDescription" class="form-label">Description</label>
+    <textarea id="deviceDescription" name="deviceDescription" class="form-control" rows="3" required></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label for="cost" class="form-label">Cost</label>
+    <input type="number" id="cost" name="cost" step="0.01" min="0" max="1999.99" class="form-control"  required>
+  </div>
+
+  <div class="mb-3">
+    <label for="saleOff" class="form-label">Sale Off (%)</label>
+    <input type="number" id="saleOff" name="saleOff" min="0" max="100" class="form-control"  required>
+  </div>
+
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" id="isFamous" name="isFamous" value="true" >
+    <label class="form-check-label" for="isFamous">Is Famous</label>
+  </div>
+
+    <div class="mb-4">
+    <label for="model" class="form-label">Model</label>
+    <select id="model" name="model" class="form-select" required>
+      <% models.forEach(model => { %>
+        <option value="<%= model._id %>"><%= model.modelName %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-primary w-100">➕ Create Device</button>
+</form>

@@ -1,0 +1,79 @@
+[{
+  "_id": {
+    "$oid": "6706c540be090ec1c08abf8a"
+  },
+  "name": {
+    "firstName": "Emily",
+    "lastName": "Johnson",
+    "middleName": "Catherine"
+  },
+  "dateOfBirth": "1975-03-30T00:00:00.000Z",
+  "gender": "female",
+  "manager": null,
+  "department": {
+    "$oid": "6706c540be090ec1c08abf87"
+  },
+  "account": {
+    "email": "emily.johnson@example.com",
+    "password": "$2a$10$abcdef1234567890abcdef1234567890abcdef12345678"
+  },
+  "dependents": [],
+  "jobs": []
+},
+{
+  "_id": {
+    "$oid": "6706c540be090ec1c08abf8b"
+  },
+  "name": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "middleName": "Albert"
+  },
+  "dateOfBirth": "1985-05-15T00:00:00.000Z",
+  "gender": "male",
+  "manager": "Emily Catherine Johnson",
+  "department": {
+    "$oid": "6706c540be090ec1c08abf87"
+  },
+  "account": {
+    "email": "john.doe@example.com",
+    "password": "$2a$10$abcdef1234567890abcdef1234567890abcdef12345678"
+  },
+  "dependents": [
+    {
+      "fullName": "Jane Doe",
+      "relation": "Wife"
+    },
+    {
+      "fullName": "Jake Doe",
+      "relation": "Son"
+    }
+  ],
+  "jobs": []
+},
+{
+  "_id": {
+    "$oid": "6706c540be090ec1c08abf8c"
+  },
+  "name": {
+    "firstName": "Alice",
+    "lastName": "Smith",
+    "middleName": "B"
+  },
+  "dateOfBirth": "1990-02-10T00:00:00.000Z",
+  "gender": "female",
+  "manager": "Emily Catherine Johnson",
+  "department": {
+    "$oid": "6706c540be090ec1c08abf87"
+  },
+  "account": {
+    "email": "alice.smith@example.com",
+    "password": "$2a$10$abcdef1234567890abcdef1234567890abcdef12345678"
+  },
+  "dependents": [],
+  "jobs": [
+    {
+      "$oid": "6706c540be090ec1c08abf8e"
+    }
+  ]
+}]

@@ -1,0 +1,26 @@
+<h1>Device Dashboard</h1>
+<a href="/devices/add" style="margin-bottom: 20px; display: inline-block;">➕ Add New Device</a>
+
+<div class="card-container">
+  <% if (devices.length === 0) { %>
+    <p>No devices available.</p>
+  <% } else { %>
+    <% devices.forEach(device => { %>
+      <div class="card">
+        <h2><%= device.deviceName %></h2>
+        <p><strong>Description:</strong> <%= device.deviceDescription %></p>
+        <p><strong>Cost:</strong> $<%= device.cost.toFixed(2) %></p>
+        <p><strong>Sale Off:</strong> <%= device.saleOff %>%</p>
+        <p><strong>Is Famous:</strong> <%= device.isFamous ? '✅ Yes' : '❌ No' %></p>
+        <p><strong>Model:</strong> <%= device.model?.modelName || 'N/A' %></p>
+
+        <div style="margin-top: 10px;">
+          <a href="/devices/update/<%= device._id %>">✏️ Edit</a>
+          <form action="/devices/delete/<%= device._id %>" method="POST" onsubmit="return confirm('Are you sure to delete this device?')" style="display:inline;">
+            <button type="submit">🗑️ Delete</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</div>

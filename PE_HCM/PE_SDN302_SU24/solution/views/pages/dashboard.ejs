@@ -1,0 +1,246 @@
+<div class="container mt-5">
+  <h1 class="text-center">Player Dashboard</h1>
+  <!-- Button to open modal -->
+  <button
+    type="button"
+    class="btn btn-primary"
+    data-bs-toggle="modal"
+    data-bs-target="#addPlayerModal"
+  >
+    Add Player
+  </button>
+
+  <!-- Modal -->
+  <div
+    class="modal fade"
+    id="addPlayerModal"
+    tabindex="-1"
+    aria-labelledby="addPlayerModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="addPlayerModalLabel">Add Player</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <form id="addPlayerForm">
+            <!-- Player Name -->
+            <div class="mb-3">
+              <label for="playerName" class="form-label">Player Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="playerName"
+                required
+              />
+              <div
+                id="playerNameError"
+                class="text-danger"
+                style="display: none"
+              >
+                Player name must be in the correct format.
+              </div>
+            </div>
+
+            <!-- Is Captain -->
+            <div class="mb-3 form-check form-switch">
+              <input type="checkbox" class="form-check-input" id="isCaptain" />
+              <label class="form-check-label" for="isCaptain">Is Captain</label>
+            </div>
+
+            <!-- Minutes Played -->
+            <div class="mb-3">
+              <label for="minutesPlayed" class="form-label"
+                >Minutes Played</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                id="minutesPlayed"
+                required
+                min="1"
+                max="999"
+              />
+              <div
+                id="minutesPlayedError"
+                class="text-danger"
+                style="display: none"
+              >
+                Minutes played must be between 1 and 999.
+              </div>
+            </div>
+
+            <!-- Team -->
+            <div class="mb-3">
+              <label for="team" class="form-label">Team</label>
+              <input type="text" class="form-control" id="team" required />
+            </div>
+
+            <!-- Image -->
+            <div class="mb-3">
+              <label for="image" class="form-label">Image</label>
+              <input type="text" class="form-control" id="image" required />
+            </div>
+
+            <!-- Passing Accuracy -->
+            <div class="mb-3">
+              <label for="passingAccuracy" class="form-label"
+                >Passing Accuracy</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                id="passingAccuracy"
+                required
+                min="0"
+                max="100"
+                step="0.01"
+              />
+              <div
+                id="passingAccuracyError"
+                class="text-danger"
+                style="display: none"
+              >
+                Passing accuracy must be between 0 and 100.
+              </div>
+            </div>
+
+            <!-- Position -->
+
+            <div class="mb-3">
+              <label for="position" class="form-label">Position</label>
+              <select class="form-select" id="position" required>
+                <option value="" selected>Select Position</option>
+                <% positions.forEach(function(position) { %>
+                <option value="<%= position._id %>">
+                  <%= position.position %>
+                </option>
+                <% }); %>
+              </select>
+              <div id="positionError" class="text-danger" style="display: none">
+                Please select a position.
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary">Add Player</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <% players.forEach(function(player) { %>
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        <img
+          src="<%= player.image %>"
+          class="card-img-top"
+          alt="<%= player.playerName %>"
+        />
+        <div class="card-body">
+          <h5 class="card-title"><%= player.playerName %></h5>
+          <p class="card-text"><strong>Team:</strong> <%= player.team %></p>
+          <p class="card-text">
+            <strong>Minutes Played:</strong> <%= player.minutesPlayed %> min
+          </p>
+          <p class="card-text">
+            <strong>Passing Accuracy:</strong> <%= (player.PassingAccuracy *
+            100).toFixed(2) %>%
+          </p>
+          <p class="card-text">
+            <strong>Captain:</strong> <%= player.isCaptain ? 'Yes' : 'No' %>
+          </p>
+          <p class="card-text">
+            <strong>Position:</strong> <%= player.position.position %>
+          </p>
+        </div>
+      </div>
+    </div>
+    <% }); %>
+  </div>
+</div>
+
+<script>
+  const token = localStorage.getItem("token");
+  if (!token) {
+    window.location.href = "/login";
+  }
+  document
+    .getElementById("addPlayerForm")
+    .addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const playerName = document.getElementById("playerName").value;
+      const minutesPlayed = document.getElementById("minutesPlayed").value;
+      const passingAccuracy = document.getElementById("passingAccuracy").value;
+      const position = document.getElementById("position").value;
+      const isCaptain = document.getElementById("isCaptain").checked;
+      const image = document.getElementById("image").value;
+      const team = document.getElementById("team").value;
+
+      let isValid = true;
+
+      const namePattern = /^[A-Z][a-zA-Z0-9\s]+$/; // Regex pattern
+      if (!namePattern.test(playerName)) {
+        isValid = false;
+        document.getElementById("playerNameError").style.display = "block";
+      } else {
+        document.getElementById("playerNameError").style.display = "none";
+      }
+
+      if (minutesPlayed < 1 || minutesPlayed > 999) {
+        isValid = false;
+        document.getElementById("minutesPlayedError").style.display = "block";
+      } else {
+        document.getElementById("minutesPlayedError").style.display = "none";
+      }
+
+      if (passingAccuracy < 0 || passingAccuracy > 100) {
+        isValid = false;
+        document.getElementById("passingAccuracyError").style.display = "block";
+      } else {
+        document.getElementById("passingAccuracyError").style.display = "none";
+      }
+
+      if (!position) {
+        isValid = false;
+      }
+
+      if (isValid) {
+        fetch("/player/add-player", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            playerName,
+            minutesPlayed,
+            PassingAccuracy: passingAccuracy / 100,
+            isCaptain,
+            position,
+            image,
+            team,
+          }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            console.log(data);
+            window.location.href = "/player/dashboard";
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+          });
+      } else {
+      }
+    });
+</script>
